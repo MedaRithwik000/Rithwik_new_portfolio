@@ -1,0 +1,46 @@
+/* Custom Cursor Styles */
+.custom-cursor-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursor-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px var(--neon-cyan), 0 0 20px rgba(34, 211, 238, 0.3);
+  will-change: transform;
+  z-index: 3;
+}
+
+.cursor-ring {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(139, 92, 246, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  z-index: 2;
+  transition: border-color 0.3s ease;
+}
+
+.cursor-trail {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--neon-violet);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  z-index: 1;
+}
+
+/* Hide on mobile / touch */
+@media (max-width: 768px), (hover: none) {
+  .custom-cursor-wrapper { display: none; }
+}

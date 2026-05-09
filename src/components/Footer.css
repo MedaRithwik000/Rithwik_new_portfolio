@@ -1,0 +1,93 @@
+/* Footer — Minimal Neon */
+.footer {
+  padding: var(--space-4xl) 0 var(--space-xl);
+  position: relative;
+  z-index: 2;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-default), transparent);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-3xl);
+  margin-bottom: var(--space-3xl);
+}
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.footer-logo-hex {
+  color: var(--neon-violet);
+  text-shadow: 0 0 8px rgba(139,92,246,0.4);
+}
+.footer-logo-name {
+  background: var(--gradient-violet-cyan);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-tag {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  max-width: 250px;
+}
+.footer-col-title {
+  font-family: var(--font-accent);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+.footer-links { display: flex; flex-direction: column; gap: 0.4rem; }
+.footer-link {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  transition: color var(--transition-base);
+}
+.footer-link:hover { color: var(--neon-cyan); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-subtle);
+}
+.footer-copy {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.footer-top-btn {
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  transition: all 0.3s var(--ease-out-expo);
+}
+.footer-top-btn:hover {
+  color: var(--neon-violet);
+  border-color: var(--neon-violet);
+  transform: translateY(-3px);
+  box-shadow: var(--glow-sm);
+}
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+}

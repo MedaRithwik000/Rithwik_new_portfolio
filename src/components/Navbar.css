@@ -1,0 +1,162 @@
+/* Navbar Styles — Cyberpunk HUD */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 0;
+  transition: all 0.5s var(--ease-out-expo);
+  opacity: 0;
+}
+
+.navbar--scrolled {
+  background: rgba(3, 0, 20, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.5rem 0;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+
+/* Logo */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: transform var(--transition-base);
+}
+.navbar-logo:hover { transform: scale(1.05); }
+
+.navbar-logo-hex {
+  font-size: 1.4rem;
+  color: var(--neon-violet);
+  text-shadow: 0 0 10px rgba(139,92,246,0.5);
+}
+
+.navbar-logo-name {
+  background: var(--gradient-violet-cyan);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-logo-dot {
+  color: var(--neon-cyan);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Links */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navbar-link {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  transition: color var(--transition-base);
+}
+
+.navbar-link:hover { color: var(--text-primary); }
+
+.navbar-link-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background: var(--gradient-violet-cyan);
+  transition: all 0.3s var(--ease-out-expo);
+  transform: translateX(-50%);
+  border-radius: 1px;
+  box-shadow: 0 0 6px rgba(139,92,246,0.4);
+}
+
+.navbar-link:hover .navbar-link-line,
+.navbar-link--active .navbar-link-line {
+  width: 70%;
+}
+
+.navbar-link--active {
+  color: var(--text-primary);
+}
+
+/* CTA */
+.navbar-cta {
+  padding: 0.5rem 1.4rem;
+  font-size: var(--fs-xs);
+}
+
+/* Hamburger */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  z-index: 101;
+}
+.navbar-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text-primary);
+  transition: all 0.3s ease;
+}
+.navbar-toggle--open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+.navbar-toggle--open span:nth-child(2) { opacity: 0; }
+.navbar-toggle--open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile */
+.navbar-mobile {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 0, 20, 0.97);
+  backdrop-filter: blur(20px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 99;
+}
+.navbar-mobile--open { opacity: 1; pointer-events: all; }
+.navbar-mobile-links { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.navbar-mobile-link {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-base);
+}
+.navbar-mobile-link:hover { color: var(--neon-cyan); }
+
+@media (max-width: 768px) {
+  .navbar-links, .navbar-cta { display: none; }
+  .navbar-toggle { display: flex; }
+  .navbar-mobile { display: flex; }
+}
